@@ -363,12 +363,15 @@
             .cards { grid-template-columns: 1fr; }
         }
     </style>
+    <link rel="stylesheet" href="/assets/chrome.css">
+    <link rel="stylesheet" href="/assets/toolkits.css">
 </head>
-<body>
-    <div class="topbar">
-        <span class="imprint">58Nights <span>Business</span></span>
-        <a class="home" href="https://www.58nights.com">← 58nights.com</a>
-    </div>
+<body class="toolkit-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <a class="brand" href="/" aria-label="58Nights Media home"><img src="/assets/58Nights.png" alt="58Nights Media" width="2282" height="505"></a>
+    <nav aria-label="Main navigation"><a href="/#work">Productions</a><a href="/#publishing">Publishing</a><a href="/#story">Our story</a><a class="nav-contact" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a></nav>
+</header><nav class="imprint-nav" aria-label="Publishing navigation"><a href="/#publishing">58Nights Business</a><a href="/impact/">Small Firm, Big Impact toolkit ↗</a></nav>
 
     <header class="hero">
         <div class="wrap hero-grid">
@@ -380,13 +383,13 @@
                     <span class="impact">Machine</span>
                 </h1>
                 <p class="subtitle">A field manual for surviving and running the system.</p>
-                <span class="byline">Adam Michael Mattis</span>
+                <span class="byline">Adam Michael Mattis</span><div class="toolkit-hero-links"><a class="buybtn" href="https://amzn.to/4f5YUON" target="_blank" rel="noopener noreferrer">Buy the book ↗</a><a class="toolkit-jump" href="#main">Explore the toolkit ↓</a></div>
             </div>
             <img class="hero-cover" src="/assets/performance-machine.webp" alt="The Performance Machine, a field manual for surviving and running the system, by Adam Michael Mattis" width="1000" height="1000">
         </div>
     </header>
 
-    <main class="toolkit">
+    <main class="toolkit" id="main">
         <div class="wrap">
             <p class="section-label">The Companion Toolkit</p>
             <h2 class="section-title">18 tools, one file each</h2>
@@ -495,15 +498,13 @@
                     <p class="cs-label">Also from 58Nights Business</p>
                     <h2>Small Firm, Big Impact</h2>
                     <p>How to build a small, specialized firm that outlasts every wave of change. The companion book from Adam Michael Mattis, with its own 25-tool toolkit.</p>
-                    <a class="buybtn" href="https://amzn.to/44uRm3m" target="_blank" rel="noopener">Buy on Amazon →</a>
+                    <a class="buybtn" href="https://amzn.to/44uRm3m" target="_blank" rel="noopener">Buy on Amazon →</a><a class="companion-link" href="/impact/">Explore the companion toolkit ↗</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer>
-        <p class="footer-text">© 2026 <a href="https://www.58nights.com">58Nights Business</a> · An imprint of 58Nights Media, LLC</p>
-    </footer>
+    <footer class="site-footer"><a class="brand" href="/" aria-label="58Nights Media home"><img src="/assets/58Nights.png" alt="58Nights Media" width="2282" height="505" loading="lazy"></a><p>Film. Social. Podcasts. Publishing.</p><div class="footer-bottom"><span>© 2026 58Nights Media, LLC</span><span>A division of <a href="https://mattisco.com" target="_blank" rel="noopener noreferrer">Mattis&amp;Co <span aria-hidden="true">↗</span></a></span><a href="/#contact">Get in touch</a></div></footer>
 
     <!-- Vercel Web Analytics -->
     <script defer src="/_vercel/insights/script.js"></script>

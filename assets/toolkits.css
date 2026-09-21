@@ -1,0 +1,13 @@
+/* Preserve the publishing imprint's lime accent and all existing tool content. */
+.toolkit-page{--slate:#b0aea8;--slate-dim:#aaa8a1;--navy:#10100f;--navy-deep:#10100f;--navy-card:#191918;font-size:1rem;overflow-x:visible}
+.toolkit-page a:focus-visible,.toolkit-page summary:focus-visible{outline:3px solid var(--lime);outline-offset:5px}
+.imprint-nav{max-width:1160px;margin:auto;padding:1.2rem 2rem;display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--navy-line);font-size:.875rem}
+.imprint-nav a{text-decoration:none;color:var(--slate)}.imprint-nav a:first-child{color:var(--lime);font-weight:600}.imprint-nav a:hover{color:var(--paper)}
+.toolkit-page .hero{background:var(--navy-deep)}.toolkit-page .hero-cover{border-radius:0}.toolkit-page .booktitle{overflow-wrap:anywhere}.toolkit-page .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,380px)}
+.toolkit-hero-links{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-top:1.75rem}.toolkit-jump{font-size:1rem;color:var(--paper);text-decoration:none;border-bottom:1px solid var(--slate);padding:.4rem 0}
+.toolkit-page .card,.toolkit-page .cs-inner,.toolkit-page .starthere,.toolkit-page .buybtn,.toolkit-page .downloadall,.toolkit-page .featured,.toolkit-page .featured a.dl{border-radius:0}
+.toolkit-page .card p,.toolkit-page .featured .body p,.toolkit-page .starthere summary .body p{font-size:1rem}.toolkit-page .card .badge{font-size:.75rem}.toolkit-page .card a.dl,.toolkit-page .group-head .gcount,.toolkit-page .filecount{font-size:.875rem}.toolkit-page .group-head{flex-wrap:wrap}.toolkit-page .card a.dl{padding:.45rem 0}
+.toolkit-page .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}.toolkit-page .companion-link{display:inline-block;margin:1rem 0 0 1.25rem;font-size:1rem;color:var(--lime);text-underline-offset:5px}
+@media(max-width:800px){.toolkit-page .hero-grid{grid-template-columns:1fr}.toolkit-page .hero-cover{max-width:300px;margin:0 auto}.toolkit-page .group-head h2{font-size:1.15rem}}
+@media(max-width:520px){.imprint-nav{padding:1rem 1.25rem;flex-direction:column;gap:.5rem}.toolkit-page .companion-link{margin-left:0;display:block}.toolkit-page .group-head .gcount{margin-left:0}.toolkit-page .cs-inner{padding:1.5rem}.toolkit-page .featured{flex-wrap:wrap}.toolkit-page .featured a.dl{margin-left:0}.toolkit-page .booktitle .big{font-size:clamp(2rem,9vw,3.5rem)}.toolkit-page .booktitle .impact{font-size:clamp(2.5rem,12vw,4.5rem)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
