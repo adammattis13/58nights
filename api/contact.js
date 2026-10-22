@@ -2,39 +2,99 @@ function escapeHtml(str) {
     return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-export default async function handler(req, res) {
-    if (req.method !== 'POST') {
-        return res.status(405).json({ error: 'Method not allowed' });
-    }
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_BODY_BYTES = 48 * 1024;
+// Best-effort per-worker limits; configure a Vercel WAF rule for shared enforcement.
+const attempts = new Map();
 
-    // Same-origin guard: only accept submissions from the site itself
-    const origin = req.headers.origin || req.headers.referer || '';
-    const allowed = /^https?:\/\/([a-z0-9-]+\.)*58nights\.com(\/|$)/i.test(origin)
-        || /^https?:\/\/([a-z0-9-]+\.)*vercel\.app(\/|$)/i.test(origin)
-        || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(origin);
-    if (!allowed) {
+function allowedOrigin(req) {
+    const value = req.headers.origin ?? req.headers.referer;
+    if (typeof value !== 'string') return false;
+    try {
+        const url = new URL(value);
+        if (url.username || url.password) return false;
+        const origins = new Set(['https://58nights.com', 'https://www.58nights.com']);
+        if (process.env.VERCEL_URL) origins.add('https://' + process.env.VERCEL_URL);
+        if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
+            if (['localhost', '127.0.0.1'].includes(url.hostname)
+                && ['http:', 'https:'].includes(url.protocol)) return true;
+        }
+        return origins.has(url.origin);
+    } catch {
+        return false;
+    }
+}
+
+function throttle(req, res) {
+    const now = Date.now();
+    for (const [key, bucket] of attempts) {
+        if (bucket.reset <= now) attempts.delete(key);
+    }
+    // Only trust forwarding headers when the function is behind Vercel's proxy.
+    const forwarded = process.env.VERCEL ? req.headers['x-vercel-forwarded-for'] : undefined;
+    const ip = typeof forwarded === 'string' ? forwarded.split(',')[0].trim()
+        : req.socket?.remoteAddress || 'unknown';
+    let bucket = attempts.get(ip);
+    if (!bucket) {
+        if (attempts.size >= 5000) {
+            res.setHeader('Retry-After', '600');
+            return true;
+        }
+        bucket = { count: 0, reset: now + WINDOW_MS };
+        attempts.set(ip, bucket);
+    }
+    bucket.count++;
+    if (bucket.count > 5) {
+        res.setHeader('Retry-After', String(Math.ceil((bucket.reset - now) / 1000)));
+        return true;
+    }
+    return false;
+}
+
+export default async function handler(req, res) {
+    res.setHeader('Cache-Control', 'no-store');
+    if (req.method !== 'POST') {
+        res.setHeader('Allow', 'POST');
+        return res.status(405).json({ success: false, error: 'Method not allowed' });
+    }
+    // Browser protection only: Origin is not authentication or bot verification.
+    if (!allowedOrigin(req) || (req.headers['sec-fetch-site']
+        && !['same-origin', 'none'].includes(req.headers['sec-fetch-site']))) {
         return res.status(403).json({ success: false, error: 'Forbidden' });
     }
-
-    const { name, email, message, company } = req.body;
-
-    // Honeypot: real users never fill this. Pretend success so bots learn nothing.
+    if (throttle(req, res)) {
+        return res.status(429).json({ success: false, error: 'Too many requests. Please try again later.' });
+    }
+    if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || '')) {
+        return res.status(415).json({ success: false, error: 'Content-Type must be application/json' });
+    }
+    const body = req.body;
+    if (!body || typeof body !== 'object' || Array.isArray(body) || Buffer.isBuffer(body)) {
+        return res.status(400).json({ success: false, error: 'Invalid request body' });
+    }
+    if (Buffer.byteLength(JSON.stringify(body), 'utf8') > MAX_BODY_BYTES) {
+        return res.status(413).json({ success: false, error: 'Request too large' });
+    }
+    const { company } = body;
+    if (company !== undefined && typeof company !== 'string') {
+        return res.status(400).json({ success: false, error: 'Invalid fields' });
+    }
     if (company) {
         return res.status(200).json({ success: true, message: 'Message sent successfully' });
     }
-
-    if (!name || !email || !message) {
-        return res.status(400).json({
-            success: false,
-            error: 'All fields are required'
-        });
+    if (typeof body.name !== 'string' || typeof body.email !== 'string' || typeof body.message !== 'string'
+        || body.name.length > 160 || body.email.length > 254 || body.message.length > 10000) {
+        return res.status(400).json({ success: false, error: 'Invalid fields or field length' });
     }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        return res.status(400).json({
-            success: false,
-            error: 'Invalid email address'
-        });
+    const name = body.name.trim();
+    const email = body.email.trim();
+    const message = body.message.trim();
+    if (!name || !email || !message || /[\r\n\x00-\x1f\x7f]/.test(name)
+        || !/^[^\s@<>"\x00-\x1f\x7f]+@[^\s@<>"\x00-\x1f\x7f]+\.[^\s@<>"\x00-\x1f\x7f]+$/.test(email)) {
+        return res.status(400).json({ success: false, error: 'Invalid name, email, or message' });
+    }
+    if (!process.env.RESEND_API_KEY) {
+        return res.status(503).json({ success: false, error: 'Contact service unavailable. Please email hello@58nights.com.' });
     }
 
     const safeName = escapeHtml(name);
@@ -44,6 +104,7 @@ export default async function handler(req, res) {
     try {
         const response = await fetch('https://api.resend.com/emails', {
             method: 'POST',
+            signal: AbortSignal.timeout(8000),
             headers: {
                 'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
                 'Content-Type': 'application/json'
@@ -96,16 +157,14 @@ export default async function handler(req, res) {
             })
         });
 
-        const result = await response.json();
-
         if (!response.ok) {
-            console.error('Resend error:', result);
-            throw new Error(result.message || 'Failed to send email');
+            console.error('Contact delivery rejected:', response.status);
+            throw new Error('Failed to send email');
         }
 
         res.status(200).json({ success: true, message: 'Message sent successfully' });
     } catch (err) {
-        console.error('Email error:', err);
+        console.error('Contact delivery failed:', err.name);
         res.status(500).json({ 
             success: false, 
             error: 'Failed to send email. Please try again later.' 

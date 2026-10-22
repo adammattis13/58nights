@@ -7,15 +7,46 @@
   },
   "headers": [
     {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-vwOo5xWypOiAUzvfxUzTSLB8zSB/ORhhuISJUSfNux8=' 'sha256-hrsQATCIC172jIB/8edI85O3aLTxI82ssw7c1QIBGg8=' 'sha256-Rk7rBeYFJsk09YQfhFZ1m36QnFg6YJfKU7er0n2n9hw=' 'sha256-pjPlUli/6r0EJbFsHp6Ed2kGTceSXkibTBVaaxeghXc=' 'sha256-6tRFsmi6oaFMl5Q9mzaMAi0bPXD9xUPSufs7hmY9uZY=' 'sha256-CbqzQAPJPTiFBqXaDMcrwEcBB9fUr7DUSZFi1aUCs8U=' 'sha256-Rx1kEwZCavMESSm4tVU7DKy8VhdUbg07sfS7toWXWqY=' 'sha256-21f5MnQ0b+Odp7Xt6QKVzqVKkEHPxlfPMb2WDENcFDU=' 'sha256-ydH4QBFJisbsX3/qSEmVjq3WHWhmuekmgb1iJc8E0Do=' 'sha256-BhorcLCtk9tXCuUmsXcmaLSbcXUgoSVypFB2/eAWpKA=' 'sha256-Fs9+0R4POetTVTvulZyXeDi/gf8AXtVM78imh17U4Gs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://vitals.vercel-insights.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
       "source": "/impact/toolkit/(.*)",
       "headers": [
-        { "key": "Content-Disposition", "value": "attachment" }
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        }
       ]
     },
     {
       "source": "/performance/toolkit/(.*)",
       "headers": [
-        { "key": "Content-Disposition", "value": "attachment" }
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        }
       ]
     }
   ]
