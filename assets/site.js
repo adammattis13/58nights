@@ -9,6 +9,15 @@
   if (knownProjects.includes(project)) {
     form.elements.message.value = `I’d like to learn more about ${project}.\n\n`;
   }
+  const projectTypes = { film: 'Film & television', audio: 'Audio & podcasts', publishing: 'Publishing & social' };
+  const selectedType = projectTypes[query.get('type')];
+  if (selectedType) {
+    for (const option of form.querySelectorAll('input[name="projectType"]')) {
+      option.checked = option.value === selectedType;
+    }
+  } else if (knownProjects.includes(project)) {
+    form.elements.projectType.value = 'Collaboration';
+  }
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
@@ -29,13 +38,20 @@
         body: JSON.stringify(data), signal: controller.signal
       });
       const result = await response.json();
+      if (response.status === 429) {
+        const limitError = new Error('Too many requests');
+        limitError.name = 'RateLimitError';
+        throw limitError;
+      }
       if (!response.ok || !result.success) throw new Error('Unable to send');
       status.className = 'form-status success';
-      status.textContent = 'Message sent. We’ll be in touch soon.';
+      status.textContent = 'Message sent. We’ll follow up by email to discuss your idea and next steps.';
       form.reset();
     } catch (error) {
       status.className = 'form-status error';
-      status.textContent = error.name === 'AbortError'
+      status.textContent = error.name === 'RateLimitError'
+        ? 'Please wait a few minutes before sending again, or email hello@58nights.com.'
+        : error.name === 'AbortError'
         ? 'The request timed out. Your message is still here. Please try again or email hello@58nights.com.'
         : 'We couldn’t send your message. Please try again or email hello@58nights.com.';
     } finally {

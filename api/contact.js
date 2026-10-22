@@ -75,6 +75,10 @@ export default async function handler(req, res) {
     if (Buffer.byteLength(JSON.stringify(body), 'utf8') > MAX_BODY_BYTES) {
         return res.status(413).json({ success: false, error: 'Request too large' });
     }
+    const projectType = body.projectType ?? '';
+    if (!['', 'Film & television', 'Audio & podcasts', 'Publishing & social', 'Collaboration'].includes(projectType)) {
+        return res.status(400).json({ success: false, error: 'Invalid project type' });
+    }
     const { company } = body;
     if (company !== undefined && typeof company !== 'string') {
         return res.status(400).json({ success: false, error: 'Invalid fields' });
@@ -97,6 +101,7 @@ export default async function handler(req, res) {
         return res.status(503).json({ success: false, error: 'Contact service unavailable. Please email hello@58nights.com.' });
     }
 
+    const safeProjectType = escapeHtml(projectType || 'Not specified');
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
     const safeMessage = escapeHtml(message);
@@ -142,6 +147,10 @@ export default async function handler(req, res) {
         <div class="field">
             <div class="label">Email</div>
             <div class="value"><a href="mailto:${safeEmail}">${safeEmail}</a></div>
+        </div>
+        <div class="field">
+            <div class="label">Project type</div>
+            <div class="value">${safeProjectType}</div>
         </div>
         <div class="message">
             <div class="label">Message</div>

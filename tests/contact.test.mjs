@@ -90,6 +90,17 @@ test('escapes HTML, preserves reply address, sets timeout and disables caching',
     assert.equal(delivery.body.reply_to, valid.email);
     assert.ok(delivery.options.signal instanceof AbortSignal);
 });
+test('optional project categories are validated and included in notification email', async () => {
+    for (const projectType of ['Film & television', 'Audio & podcasts', 'Publishing & social', 'Collaboration']) {
+        assert.equal((await request({ body: { ...valid, projectType } })).code, 200);
+        assert.ok(sent.at(-1).body.html.includes(projectType.replaceAll('&', '&amp;')));
+    }
+    const before = sent.length;
+    for (const projectType of [{}, [], 'Unexpected category', '<script>']) {
+        assert.equal((await request({ body: { ...valid, projectType } })).code, 400);
+    }
+    assert.equal(sent.length, before);
+});
 test('missing provider credentials fail gracefully without a delivery', async () => {
     delete process.env.RESEND_API_KEY;
     const before = sent.length;
