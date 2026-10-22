@@ -11,7 +11,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-vwOo5xWypOiAUzvfxUzTSLB8zSB/ORhhuISJUSfNux8=' 'sha256-P2OYRtrWZOUXiDQjnMfBN5OOBVRDve6yFpG8jsvHakY=' 'sha256-kcpL+017+wqqE0mBZOHBFtOS/Ob74q3/DGZEorSr8gc=' 'sha256-bp+bU32tp6+N8lQL8KaeN+Y8V1a4GZeUhO47jiKKFyY=' 'sha256-dFG4KGleB+PLRNKuCGqBxvjp9aM/Qft6+VMBdbunDfQ=' 'sha256-CbqzQAPJPTiFBqXaDMcrwEcBB9fUr7DUSZFi1aUCs8U=' 'sha256-DUfauAElDRZ1cLCHnA9uo5AxCYNYXTj/TNVtqkfSpJ4=' 'sha256-psncPhI5E88PerlFEZJTT3uZ1maGPGTmCBlh/kXPeq8=' 'sha256-ap1ulzyOHTF3xjMVaKYNF4b1Qlx1YjmwMfXYaFklo68=' 'sha256-m53ytcdwVQPurviqjMLq6SlzR3hHo8qvMkeZXbO73IA=' 'sha256-sYqpRjjhfrhq1UFkUx13yGWKPygHxxmdTCpPV9dj9Mo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://vitals.vercel-insights.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests; frame-src https://open.spotify.com"
+          "value": "default-src 'self'; script-src 'self' 'sha256-SYAiSl5eO3fzN0oInRso0MFkdz6OKqYu3zGEc+bltWc=' 'sha256-4fRuWcGYcASjt54vyTOEQUSzXMeKk6mXy5n5PtD19jo=' 'sha256-TVRiqm3UBKAS/tt3ei2c9HsGdsXo2HexgkHUj8EJS2Y=' 'sha256-97oovwY0fJESNMx3MxnF7pwQsMToN3hWxIG0ge66IKE=' 'sha256-5w0O/gvpGCCqv2JOkmrABwHI9xoEqq0Cq1Zz257Zd2g=' 'sha256-+zlzTO+WP5IQ278c06Td47ftFth1Mo35r3nF00mscmU=' 'sha256-/YJMqgC/FQgM6kPgfJzRFA8X6sDmbv2GDS3TdMZ8mv4=' 'sha256-q0uCPuDZzFxKvmLz+EpmV6w5LqIgvCqG1yj7e05NQ7g=' 'sha256-5NVPfWg9+GXsGHlXfd8lScKTKEszBgwpK4WyGSOMde8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://vitals.vercel-insights.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests; frame-src https://open.spotify.com"
         },
         {
           "key": "X-Frame-Options",
@@ -48,6 +48,129 @@
           "value": "attachment"
         }
       ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/docs/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/scripts/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/tests/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/productions",
+      "destination": "/productions/",
+      "permanent": true
+    },
+    {
+      "source": "/productions/index.html",
+      "destination": "/productions/",
+      "permanent": true
+    },
+    {
+      "source": "/impact",
+      "destination": "/impact/",
+      "permanent": true
+    },
+    {
+      "source": "/impact/index.html",
+      "destination": "/impact/",
+      "permanent": true
+    },
+    {
+      "source": "/performance",
+      "destination": "/performance/",
+      "permanent": true
+    },
+    {
+      "source": "/performance/index.html",
+      "destination": "/performance/",
+      "permanent": true
+    },
+    {
+      "source": "/productions/orions-kin",
+      "destination": "/productions/orions-kin/",
+      "permanent": true
+    },
+    {
+      "source": "/productions/orions-kin/index.html",
+      "destination": "/productions/orions-kin/",
+      "permanent": true
+    },
+    {
+      "source": "/productions/the-adam-mattis-show",
+      "destination": "/productions/the-adam-mattis-show/",
+      "permanent": true
+    },
+    {
+      "source": "/productions/the-adam-mattis-show/index.html",
+      "destination": "/productions/the-adam-mattis-show/",
+      "permanent": true
+    },
+    {
+      "source": "/productions/business-agility-now",
+      "destination": "/productions/business-agility-now/",
+      "permanent": true
+    },
+    {
+      "source": "/productions/business-agility-now/index.html",
+      "destination": "/productions/business-agility-now/",
+      "permanent": true
+    },
+    {
+      "source": "/productions/the-everyday-executive",
+      "destination": "/productions/the-everyday-executive/",
+      "permanent": true
+    },
+    {
+      "source": "/productions/the-everyday-executive/index.html",
+      "destination": "/productions/the-everyday-executive/",
+      "permanent": true
+    },
+    {
+      "source": "/productions/agile-amped",
+      "destination": "/productions/agile-amped/",
+      "permanent": true
+    },
+    {
+      "source": "/productions/agile-amped/index.html",
+      "destination": "/productions/agile-amped/",
+      "permanent": true
     }
   ]
 }

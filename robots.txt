@@ -1,5 +1,6 @@
-# 58Nights Media
+# Public pages and downloads are available to search and AI-search crawlers.
 User-agent: *
 Allow: /
+Disallow: /api/
 
 Sitemap: https://www.58nights.com/sitemap.xml
