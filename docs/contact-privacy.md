@@ -29,7 +29,7 @@ Analytics script, remote Google Fonts, and lazy-loaded Spotify frames. No
 application database, inquiry analytics events, or mailbox-deletion job exists in
 this repository. The in-memory IP limiter expires entries after ten minutes and
 cleans expired entries on later requests; worker restarts also discard entries.
-No mailbox retention deadline or provider account setting has been assumed.
+The coordinating Mattisco project verified Google Workspace receipt at info@mattisco.com and a reply from its existing mailbox on November 20. No mailbox retention deadline or provider account setting has been assumed.
 
 Provider references reviewed:
 
