@@ -11,7 +11,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-SYAiSl5eO3fzN0oInRso0MFkdz6OKqYu3zGEc+bltWc=' 'sha256-4fRuWcGYcASjt54vyTOEQUSzXMeKk6mXy5n5PtD19jo=' 'sha256-TVRiqm3UBKAS/tt3ei2c9HsGdsXo2HexgkHUj8EJS2Y=' 'sha256-97oovwY0fJESNMx3MxnF7pwQsMToN3hWxIG0ge66IKE=' 'sha256-5w0O/gvpGCCqv2JOkmrABwHI9xoEqq0Cq1Zz257Zd2g=' 'sha256-+zlzTO+WP5IQ278c06Td47ftFth1Mo35r3nF00mscmU=' 'sha256-/YJMqgC/FQgM6kPgfJzRFA8X6sDmbv2GDS3TdMZ8mv4=' 'sha256-q0uCPuDZzFxKvmLz+EpmV6w5LqIgvCqG1yj7e05NQ7g=' 'sha256-5NVPfWg9+GXsGHlXfd8lScKTKEszBgwpK4WyGSOMde8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://vitals.vercel-insights.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests; frame-src https://open.spotify.com"
+          "value": "default-src 'self'; script-src 'self' 'sha256-1yixUfB7B2iV3BfhlnEeOMkSzZPR3fvhJNcaLEVF+v4=' 'sha256-Bxumx0RKNX9U10V75G1zjV4b6TRI3h/a6dXTBoSYsss=' 'sha256-xlauo/iSpCZutg9Ij9XCgCv7tA4U9nUqVY1tzgLpspc=' 'sha256-ITvx7fiMiqo64u8HwiwPEjr9NucvS48RNz4QYUIWFsA=' 'sha256-dAYMGTqTkHvQx0jd49BqtZrIGieEoaY7z3jmuwHqbOY=' 'sha256-W5krxHlskPWyFn1oBMJ1RekBh6f2tgU+i6YjdG+gaaE=' 'sha256-Q0nBD4AolWCboVAsxk2Lp/xJVRi7otxFewxuuWtVLHw=' 'sha256-WPzXZ8naYd/wAX8cCAv35bZfrkLMEHc23/fSnWfCINA=' 'sha256-gdXJWTlEeHckbzxxsiUmcP9mUB7O2iJ7F7MRKtMSmA0=' 'sha256-tLHXsUntKPPBWAlDlVSglSBzn5SaIf/xaqOPJk+QegY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://vitals.vercel-insights.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests; frame-src https://open.spotify.com"
         },
         {
           "key": "X-Frame-Options",
@@ -170,6 +170,16 @@
     {
       "source": "/productions/agile-amped/index.html",
       "destination": "/productions/agile-amped/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy/index.html",
+      "destination": "/privacy/",
       "permanent": true
     }
   ]

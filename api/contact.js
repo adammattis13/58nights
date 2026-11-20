@@ -97,8 +97,12 @@ export default async function handler(req, res) {
         || !/^[^\s@<>"\x00-\x1f\x7f]+@[^\s@<>"\x00-\x1f\x7f]+\.[^\s@<>"\x00-\x1f\x7f]+$/.test(email)) {
         return res.status(400).json({ success: false, error: 'Invalid name, email, or message' });
     }
-    if (!process.env.RESEND_API_KEY) {
-        return res.status(503).json({ success: false, error: 'Contact service unavailable. Please email hello@58nights.com.' });
+    // Server configuration only: never authenticate as the visitor or fall back to Resend's test domain.
+    const sender = process.env.CONTACT_FROM_EMAIL?.trim();
+    if (!process.env.RESEND_API_KEY || !sender
+        || !/^[^\s@<>\"\x00-\x1f\x7f]+@[^\s@<>\"\x00-\x1f\x7f]+\.[^\s@<>\"\x00-\x1f\x7f]+$/.test(sender)
+        || sender.toLowerCase().endsWith('@resend.dev')) {
+        return res.status(503).json({ success: false, error: 'Contact service unavailable. Please email info@mattisco.com.' });
     }
 
     const safeProjectType = escapeHtml(projectType || 'Not specified');
@@ -115,8 +119,8 @@ export default async function handler(req, res) {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                from: '58Nights Media <onboarding@resend.dev>',
-                to: process.env.NOTIFY_EMAIL || 'amattis@mattisco.com',
+                from: `58Nights Media <${sender}>`,
+                to: 'info@mattisco.com',
                 reply_to: email,
                 subject: `New Contact: ${safeName}`,
                 html: `
@@ -174,9 +178,9 @@ export default async function handler(req, res) {
         res.status(200).json({ success: true, message: 'Message sent successfully' });
     } catch (err) {
         console.error('Contact delivery failed:', err.name);
-        res.status(500).json({ 
-            success: false, 
-            error: 'Failed to send email. Please try again later.' 
+        res.status(500).json({
+            success: false,
+            error: 'Failed to send email. Please try again or email info@mattisco.com.'
         });
     }
 }

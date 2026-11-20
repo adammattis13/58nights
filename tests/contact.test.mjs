@@ -6,6 +6,7 @@ const source = readFileSync(new URL('../api/contact.js', import.meta.url), 'utf8
 const { default: handler } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
 process.env.NODE_ENV = 'production';
 process.env.RESEND_API_KEY = 'test-only';
+process.env.CONTACT_FROM_EMAIL = 'contact@58nights.com';
 delete process.env.VERCEL;
 let sequence = 0;
 let sent = [];
@@ -88,6 +89,8 @@ test('escapes HTML, preserves reply address, sets timeout and disables caching',
     const delivery = sent.at(-1);
     assert.ok(delivery.body.html.includes('&lt;img src=x&gt;<br>Hello'));
     assert.equal(delivery.body.reply_to, valid.email);
+    assert.equal(delivery.body.to, 'info@mattisco.com');
+    assert.equal(delivery.body.from, '58Nights Media <contact@58nights.com>');
     assert.ok(delivery.options.signal instanceof AbortSignal);
 });
 test('optional project categories are validated and included in notification email', async () => {
@@ -108,6 +111,20 @@ test('missing provider credentials fail gracefully without a delivery', async ()
     assert.equal(sent.length, before);
     process.env.RESEND_API_KEY = 'test-only';
 });
+test('recipient cannot be redirected by legacy configuration; sender requires configuration', async () => {
+    process.env.NOTIFY_EMAIL = 'old@example.com';
+    assert.equal((await request()).code, 200);
+    assert.equal(sent.at(-1).body.to, 'info@mattisco.com');
+    delete process.env.NOTIFY_EMAIL;
+    const before = sent.length;
+    for (const sender of ['', 'onboarding@resend.dev', 'bad\n@example.com', 'Name <x@example.com>']) {
+        process.env.CONTACT_FROM_EMAIL = sender;
+        assert.equal((await request()).code, 503);
+    }
+    assert.equal(sent.length, before);
+    process.env.CONTACT_FROM_EMAIL = 'contact@58nights.com';
+});
+
 test('provider errors return generic responses', async () => {
     globalThis.fetch = async () => ({ ok: false, status: 429 });
     const res = await request();

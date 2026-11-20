@@ -50,10 +50,10 @@
     } catch (error) {
       status.className = 'form-status error';
       status.textContent = error.name === 'RateLimitError'
-        ? 'Please wait a few minutes before sending again, or email hello@58nights.com.'
+        ? 'Please wait a few minutes before sending again, or email info@mattisco.com.'
         : error.name === 'AbortError'
-        ? 'The request timed out. Your message is still here. Please try again or email hello@58nights.com.'
-        : 'We couldn’t send your message. Please try again or email hello@58nights.com.';
+        ? 'The request timed out. Your message is still here. Please try again or email info@mattisco.com.'
+        : 'We couldn’t send your message. Please try again or email info@mattisco.com.';
     } finally {
       clearTimeout(timeout);
       button.disabled = false;
