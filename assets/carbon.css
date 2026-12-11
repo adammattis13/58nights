@@ -129,3 +129,7 @@
 
 .founder-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:76% 50%;filter:saturate(.82)}
 @media(max-width:720px){.founder-photo img{aspect-ratio:1;object-position:83% 50%}}
+
+.hero-feature[href="/productions/orions-kin/"] img,.hero-feature[href$="orions-kin/"] img{object-position:57% 28%}
+.hero-feature[href$="orions-kin/"] .eyebrow{color:var(--paper)}
+.hero-feature[href$="orions-kin/"] h2{text-transform:uppercase}
